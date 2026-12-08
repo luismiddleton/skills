@@ -1,19 +1,16 @@
 ---
 name: rex-workflows
 description: >-
-  Orchestrate multi-stage terminal workflows, workspace blueprints, cross-session
-  triage, event-driven Lua automation, and remote host lifecycles in Rex using
-  the rex CLI and Rex taxonomy (hosts, sessions, windows, blocks, clients) with
-  human-in-the-loop confirmation gates before every mutating action and
-  next-event transition. Use when provisioning repeatable Rex layouts (Feature
-  Dev, parallel agents/worktrees, incident triage, remote builds), running
-  stage-gated build/test/deploy workflows across Rex panes, triaging active
-  sessions or Program Status (OSC 7501) alerts, authoring rex do Lua workflow
-  scripts or init.lua actions, forwarding ports or offloading stages to remote
-  hosts, or safely tearing down Rex resources. Not for tmux/zellij/screen, CI/CD
-  pipelines, internal agent subagents/swarms, simple one-off Rex app UI tweaks
-  (font size, theme, sidebar) or Rex install/FAQ questions, or coding tasks that
-  merely run inside a Rex terminal without managing Rex workflows.
+  Use this skill when coordinating multi-tab or multi-pane workflows in Rex:
+  setting up dev, parallel-agent/worktree, or incident workspaces; running
+  staged build/test/preview flows; triaging sessions for blocked, waiting, or
+  failed panes; writing rex do Lua scripts, init.lua actions, or tab status
+  alerts; offloading jobs to remote Rex hosts, forwarding ports, or checking
+  Session Restore; or cleaning up stale panes/sessions. Trigger whenever the
+  user manages multiple panes, stages, or sessions—even without saying
+  "workflow" or "Rex" inside Rex. Not for single one-off rex CLI
+  commands/lookups, Rex app settings/FAQs, tmux/zellij/screen, CI/CD, agent
+  subagents, or normal coding inside Rex.
 compatibility: Requires the rex CLI (v1.0+) on PATH; optional uv or python3 >=3.11 for scripts/rex_snapshot.py and jq for shell blueprints.
 metadata:
   author: Luis Middleton

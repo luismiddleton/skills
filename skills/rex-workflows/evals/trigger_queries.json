@@ -4,11 +4,11 @@
     "should_trigger": true
   },
   {
-    "query": "Set up my Rex tabs for this repo—editor, dev server, logs, and tests—and ask me before starting each piece.",
+    "query": "im working in ~/code/payments — can u spin up tabs for nvim, the local dev server + docker logs, and vitest so I can step through them?",
     "should_trigger": true
   },
   {
-    "query": "Which of my Rex panes are waiting on me right now, and what should I handle first?",
+    "query": "pretty sure one of my background panes hung or is waiting on a prompt rn — can you check across my sessions and tell me what needs attention first?",
     "should_trigger": true
   },
   {
@@ -16,7 +16,7 @@
     "should_trigger": true
   },
   {
-    "query": "Orchestrate a build, test, and local preview workflow across Rex windows and pause to ask me before moving to each next stage.",
+    "query": "in ~/code/checkout, build the Go binary, run the e2e suite in another pane, and start the local preview server on :4000 — check in with me before moving to each step",
     "should_trigger": true
   },
   {
@@ -32,7 +32,7 @@
     "should_trigger": true
   },
   {
-    "query": "Offload our integration test suite to my remote Rex host `devbox`, wait for completion, and forward the preview server port back to my Mac.",
+    "query": "kick off the slow integration tests over on our remote devbox host in Rex, wait til they finish, and forward port 5173 back to my laptop",
     "should_trigger": true
   },
   {
@@ -44,11 +44,11 @@
     "should_trigger": true
   },
   {
-    "query": "Add OSC 7501 Program Status reporting to my deployment script so Rex shows `working`, `blocked`, and `done` indicators on the tab.",
+    "query": "my deploy.sh script takes ~6 mins; can we make the Rex tab indicator flip between working, blocked, and done while it runs?",
     "should_trigger": true
   },
   {
-    "query": "Verify whether my Claude Code panes in Rex will survive a server restart using Session Restore and resume records.",
+    "query": "if my Mac reboots or the Rex server restarts tonight, will my claude code panes in ~/code/billing come back where they left off? check for me",
     "should_trigger": true
   },
   {
@@ -64,7 +64,7 @@
     "should_trigger": false
   },
   {
-    "query": "What keyboard shortcut splits a pane in Rex and how do I change the color theme in Rex for Mac?",
+    "query": "grab the last 50 lines of output from my 'worker' pane in Rex so I can see the stack trace",
     "should_trigger": false
   },
   {
@@ -80,7 +80,7 @@
     "should_trigger": false
   },
   {
-    "query": "Set up a Zellij layout KDL file with a sidebar terminal and floating test pane.",
+    "query": "what's the exact rex CLI command to dump my running sessions as JSON without autostarting the server?",
     "should_trigger": false
   },
   {
@@ -96,11 +96,11 @@
     "should_trigger": false
   },
   {
-    "query": "Draw a Mermaid flowchart of our onboarding approval workflow for `docs/architecture.md`.",
+    "query": "open a quick Rex tab running htop in ~/code/api",
     "should_trigger": false
   },
   {
-    "query": "Compare tmux, Zellij, and WezTerm multiplexing features for a team blog post.",
+    "query": "my zsh prompt looks weird inside Rex because of powerlevel10k glyphs — help me fix ~/.p10k.zsh",
     "should_trigger": false
   }
 ]
