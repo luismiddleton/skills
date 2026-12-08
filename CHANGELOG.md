@@ -4,6 +4,11 @@ All notable changes to skills in this repository are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and each skill adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) using `<skill-name>/vX.Y.Z` tags.
 
+## [rex-workflows/v1.0.0] - 2026-12-08
+
+### Added
+- Initial `1.0.0` release of `rex-workflows` for managing multi-stage workflows, blueprints, cross-session triage, Lua event automation, and remote hosts in Rex with mandatory `AskQuestion` gates (`scripts/rex_snapshot.py`, `references/`, `assets/lua/workflow-template.lua`, and `evals/`).
+
 ## [diagram-crafting/v1.0.0] - 2026-11-28
 
 ### Added

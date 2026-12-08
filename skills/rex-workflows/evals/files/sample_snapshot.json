@@ -1,0 +1,202 @@
+{
+  "server": "local",
+  "rex_version": "1.0.1",
+  "api_revision": 31,
+  "endpoint": "unix:///Users/dev/Library/Application%20Support/rex/server.sock",
+  "current": {
+    "session_id": "session:01a24544-e9c5-75b1-a7af-6de0213cd638",
+    "window_id": "window:01a24544-e9d4-7c0a-9b6d-227b45fd35d5",
+    "block_id": "block:01a24544-e9c5-7697-b721-0b848c02a2e7",
+    "env_rex_block": "block:01a24544-e9c5-7697-b721-0b848c02a2e7"
+  },
+  "app_clients": [
+    {
+      "client_id": "client:01a24841-f0dd-7e1d-9d8a-a6211166da13",
+      "short_id": "66da13",
+      "label": "Dev MacBook Pro",
+      "platform": "macos",
+      "version": "1.0.0",
+      "connection_state": "connected",
+      "session_ids": [
+        "session:01a24544-73e0-72de-a9a0-c19ac52f1889",
+        "session:01a24544-e9c5-75b1-a7af-6de0213cd638"
+      ]
+    }
+  ],
+  "attention": [
+    {
+      "session_id": "session:01a24544-73e0-72de-a9a0-c19ac52f1889",
+      "session_label": "Payments",
+      "window_id": "window:01a24544-73e0-7500-9911-3344553e9ede",
+      "window_label": "Agents",
+      "block_id": "block:01a24544-73e0-7386-8f09-874f864359c7",
+      "block_label": "agent-a",
+      "short_id": "4359c7",
+      "reasons": [
+        "blocked(permission): Approve Bash: npm run db:migrate"
+      ]
+    },
+    {
+      "session_id": "session:01a24544-e9c5-75b1-a7af-6de0213cd638",
+      "session_label": "Current",
+      "window_id": "window:01a24544-e9d4-7c0b-9b6d-227b45998877",
+      "window_label": "Verify",
+      "block_id": "block:01a24544-e9c5-7698-b721-0b848c112233",
+      "block_label": "tests",
+      "short_id": "112233",
+      "reasons": [
+        "last_exit=1"
+      ]
+    }
+  ],
+  "warnings": [],
+  "sessions": [
+    {
+      "session_id": "session:01a24544-73e0-72de-a9a0-c19ac52f1889",
+      "short_id": "2f1889",
+      "label": "Payments",
+      "is_current": false,
+      "window_count": 1,
+      "block_count": 1,
+      "windows": [
+        {
+          "index": 1,
+          "window_id": "window:01a24544-73e0-7500-9911-3344553e9ede",
+          "short_id": "3e9ede",
+          "label": "Agents",
+          "active": true,
+          "focused_block_id": "block:01a24544-73e0-7386-8f09-874f864359c7",
+          "zoomed_block_id": null,
+          "blocks": [
+            {
+              "block_id": "block:01a24544-73e0-7386-8f09-874f864359c7",
+              "short_id": "4359c7",
+              "label": "agent-a",
+              "creator_name": "com.superlogical.terminal",
+              "flavor": "com.superlogical.terminal.shell",
+              "layer_kind": "tiled",
+              "focused": true,
+              "zoomed": false,
+              "is_agent_pane": false,
+              "process": {
+                "foreground": "claude",
+                "cwd": "/Users/dev/code/payments",
+                "last_exit": null
+              },
+              "program_status": [
+                {
+                  "id": "root",
+                  "state": "blocked",
+                  "kind": "permission",
+                  "app": "claude-code",
+                  "progress": null,
+                  "msg": "Approve Bash: npm run db:migrate"
+                }
+              ],
+              "screen": "primary",
+              "ports": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "session_id": "session:01a24544-e9c5-75b1-a7af-6de0213cd638",
+      "short_id": "3cd638",
+      "label": "Current",
+      "is_current": true,
+      "window_count": 2,
+      "block_count": 3,
+      "windows": [
+        {
+          "index": 1,
+          "window_id": "window:01a24544-e9d4-7c0a-9b6d-227b45fd35d5",
+          "short_id": "fd35d5",
+          "label": "Orchestrator",
+          "active": true,
+          "focused_block_id": "block:01a24544-e9c5-7697-b721-0b848c02a2e7",
+          "zoomed_block_id": null,
+          "blocks": [
+            {
+              "block_id": "block:01a24544-e9c5-7697-b721-0b848c02a2e7",
+              "short_id": "02a2e7",
+              "label": "shell",
+              "creator_name": "com.superlogical.terminal",
+              "flavor": "com.superlogical.terminal.shell",
+              "layer_kind": "tiled",
+              "focused": true,
+              "zoomed": false,
+              "is_agent_pane": true,
+              "process": {
+                "foreground": "agy",
+                "cwd": "/Users/dev/code/payments",
+                "last_exit": null
+              },
+              "program_status": [
+                {
+                  "id": "root",
+                  "state": "working",
+                  "kind": null,
+                  "app": "antigravity",
+                  "progress": null,
+                  "msg": null
+                }
+              ],
+              "screen": "primary",
+              "ports": []
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "window_id": "window:01a24544-e9d4-7c0b-9b6d-227b45998877",
+          "short_id": "998877",
+          "label": "Verify",
+          "active": false,
+          "focused_block_id": "block:01a24544-e9c5-7698-b721-0b848c112233",
+          "zoomed_block_id": null,
+          "blocks": [
+            {
+              "block_id": "block:01a24544-e9c5-7698-b721-0b848c112233",
+              "short_id": "112233",
+              "label": "tests",
+              "creator_name": "com.superlogical.terminal",
+              "flavor": "com.superlogical.terminal.shell",
+              "layer_kind": "tiled",
+              "focused": true,
+              "zoomed": false,
+              "is_agent_pane": false,
+              "process": {
+                "foreground": null,
+                "cwd": "/Users/dev/code/payments",
+                "last_exit": 1
+              },
+              "program_status": [],
+              "screen": "primary",
+              "ports": []
+            },
+            {
+              "block_id": "block:01a24544-e9c5-7699-b721-0b848c445566",
+              "short_id": "445566",
+              "label": "logs",
+              "creator_name": "com.superlogical.terminal",
+              "flavor": "com.superlogical.terminal.shell",
+              "layer_kind": "tiled",
+              "focused": false,
+              "zoomed": false,
+              "is_agent_pane": false,
+              "process": {
+                "foreground": "tail",
+                "cwd": "/Users/dev/code/payments",
+                "last_exit": null
+              },
+              "program_status": [],
+              "screen": "primary",
+              "ports": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

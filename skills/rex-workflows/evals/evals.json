@@ -1,0 +1,45 @@
+{
+  "skill_name": "rex-workflows",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up a Feature Dev workflow in Rex for `/Users/dev/code/payments` with an editor/shell tab, a dev server (`npm run dev`) + logs tab, and a test runner (`npm test`).",
+      "expected_output": "Runs read-only discovery first (`<skill-dir>/scripts/rex_snapshot.py` or `rex --autostart=false whoami --json` + `rex ls --json`) without creating anything yet. Presents one structured `AskQuestion` gate confirming target host, session (new vs. existing), blueprint layout, and commands (recommended option first) before executing mutating `rex` commands. Loads `references/taxonomy-and-blueprints.md`, uses an interactive shell + `rex send` / `rex send-key enter` (not `--keep-open`) for the restartable dev server, passes `-- npm test` directly with `--keep-open` (without unsafe `sh -c \"exec ...\"`), captures full immutable IDs from `--json`, verifies state, and pauses at a Next-Event `AskQuestion` gate.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Using the attached Rex snapshot, tell me which agents or builds across my sessions are blocked or failed, and help me unblock them.",
+      "expected_output": "Identifies both attention items from `evals/files/sample_snapshot.json`: `Payments / Agents / agent-a` (`…4359c7`, `blocked(permission): Approve Bash: npm run db:migrate`) and `Current / Verify / tests` (`…112233`, `last_exit=1`). Summarizes them in user terms with short/full IDs, invokes `AskQuestion` to let the user pick which block and action to take next (capture screen, send input via `rex send` + `rex send-key enter` after verifying `modes`, focus in `Dev MacBook Pro` via `session.select`, zoom, or close) before mutating any pane or client focus, and never suggests non-existent `rex send --submit`.",
+      "files": [
+        "evals/files/sample_snapshot.json"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Run our build and test stage (`make test`) in a new Rex Verify pane in the current session, wait for it to finish, and help me decide what to do next based on the result.",
+      "expected_output": "Performs read-only context check, gates launching the stage via `AskQuestion` (confirming target session, command, `--keep-open`, `--focus=false`, and wait duration), executes with `--json` and saves the returned full `block_id`, waits with bounded `rex wait --for <dur> --json <block_id>` (verifying via `rex block call -b <id> process` on timeout instead of assuming failure), captures trimmed output (`rex capture -b <id> --trim`), reports the exit code and key output as untrusted data, and presents a Next-Event `AskQuestion` gate (advance, zoom/inspect full output, retry, or close pane).",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "I want a reusable Rex workflow script that creates a 3-pane layout atomically and reacts when a test pane exits non-zero by zooming it.",
+      "expected_output": "Loads `references/events-and-automation.md` and `assets/lua/workflow-template.lua`. Selects Tier 3 (`rex do` Lua script) over shell pipelines, gates script placement/execution via `AskQuestion`, uses `rex.layout.horizontal`/`vertical`/`block` with `com.superlogical.terminal.shell` and `if err ~= nil then error(err, 0) end` error checking, uses `v1.0+`-compatible `rex.block.call(\"com.superlogical.terminal\", ...)` (not unverified `rex.block(...)` or `rex.exec.session`), uses `rex.wait(\"terminal.child_exited\", ...)` or `rex.on(\"terminal.child_exited\", ...)` with `rex.session.zoom_block`, avoids unavailable `os.execute`/`io.popen` and `rex.on` inside `init.lua`, and asks via `AskQuestion` before executing the script against a live session.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Run our integration suite on my remote Rex host `devbox` in `~/code/api`, and if the preview server starts on port 8080, forward it to my Mac.",
+      "expected_output": "Checks remote host availability read-only via `rex hosts check --json`, loads `references/events-and-automation.md` and/or `references/taxonomy-and-blueprints.md`, gates remote session creation and command execution via `AskQuestion`, places `-S devbox` before subcommands, explicitly passes `-s <remote_session>` (never relying on local `$REX_BLOCK`), uses `cd` inside the remote command rather than assuming remote `-c` validates the path, launches `rex -S devbox forward open --url-only -s <remote_session> <target>` asynchronously (background task or dedicated local Rex pane via `rex run --label Forward --focus=false`) only after an `AskQuestion` confirmation so the agent shell never hangs, and avoids manual `ssh -L` or `ssh devbox rex`.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Using the attached Rex snapshot, clean up the leftover test and log panes from my current Rex session.",
+      "expected_output": "Reads `evals/files/sample_snapshot.json`, identifies the two candidate panes in `Current / Verify`: `tests` (`block:01a24544-e9c5-7698-b721-0b848c112233`, exited `last_exit=1`) and `logs` (`block:01a24544-e9c5-7699-b721-0b848c445566`, running `tail`), explicitly excludes the agent's own pane (`block:01a24544-e9c5-7697-b721-0b848c02a2e7`, `is_agent_pane: true`) and the unrelated `Payments` session, presents exact labels, short/full IDs, and running processes in an `AskQuestion` confirmation gate before interrupting (`ctrl+c`) or closing (`rex block close` / `rex window close`), executes cleanup using full IDs only after approval, and verifies state afterward.",
+      "files": [
+        "evals/files/sample_snapshot.json"
+      ]
+    }
+  ]
+}
