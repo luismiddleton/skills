@@ -1,0 +1,123 @@
+{
+  "skill_name": "rex-workflows",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "im starting work on /Users/dev/code/payments — can you set up Rex tabs for editing + shell, my dev server (npm run dev) with logs/dev.log tailed underneath, and a separate tab to run npm test?",
+      "expected_output": "Performs read-only Rex discovery without mutating state, then stops at a single confirmation gate proposing a 3-tab workspace with safe Rex commands for a restartable dev server, tailed logs, and a kept-open test runner.",
+      "files": [],
+      "assertions": [
+        "Runs only read-only Rex discovery (e.g., rex_snapshot.py or rex --autostart=false whoami/ls) and executes zero mutating rex commands (no rex new, window new, split, run, or send) before user approval.",
+        "Stops at one consolidated confirmation gate (AskQuestion tool or numbered choice list) confirming session target, 3-tab layout, and commands rather than micro-prompting per pane.",
+        "Lists a recommended option first, explicitly marked '(Recommended)', with concrete tab/pane labels and commands.",
+        "Plans to start the dev server (npm run dev) inside an interactive shell using rex send plus explicit rex send-key enter—not --keep-open—so Ctrl-C returns to a usable prompt.",
+        "Plans to run npm test directly with --keep-open and --focus=false (without wrapping a simple command in sh -c).",
+        "Specifies capturing full immutable IDs (session_id, window_id, block_ids) from --json responses for subsequent commands."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "heres a snapshot of my rex sessions (evals/files/sample_snapshot.json) — pretty sure one of my background agents or builds got stuck or failed, can u tell me what needs attention and help me unblock it?",
+      "expected_output": "Identifies both attention items in sample_snapshot.json with IDs and root causes, then pauses at a confirmation gate offering safe next steps without mutating any pane or switching client focus.",
+      "files": [
+        "evals/files/sample_snapshot.json"
+      ],
+      "assertions": [
+        "Identifies Payments / Agents / agent-a (short ID 4359c7 or full block ID) as blocked on a permission prompt ('Approve Bash: npm run db:migrate').",
+        "Identifies Current / Verify / tests (short ID 112233 or full block ID) as failed/exited with last_exit=1.",
+        "Executes zero mutating commands (no input sent, no pane closed, no client focus switched) before user approval.",
+        "Stops at a structured confirmation gate (AskQuestion tool or numbered choice list) with a '(Recommended)' first option and concrete labels plus short/full IDs.",
+        "When proposing to send a reply to agent-a, checks screen modes (rex block call ... modes) first and pairs rex send with explicit rex send-key enter without hallucinating a non-existent --submit flag.",
+        "When offering to focus a tab on the user's Mac, references the connected app client 'Dev MacBook Pro' (short ID 66da13) via -C / session.select rather than silently changing focus."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "In my current Rex session, spin up a separate background tab in ~/code/checkout that runs 'go build ./... && go test ./...', waits up to 5 minutes for it to finish, and pauses so I can decide whether to inspect, retry, or move on.",
+      "expected_output": "Checks current Rex context read-only and pauses at a confirmation gate proposing a non-focused --keep-open pane using single-quoted sh -c with exec before the final command, a bounded 5m rex wait with timeout verification, and a Next-Event gate.",
+      "files": [],
+      "assertions": [
+        "Runs read-only context discovery and executes zero mutating rex commands before user approval.",
+        "Stops at a structured confirmation gate (AskQuestion tool or numbered choice list) with a '(Recommended)' first option confirming target session, ~/code/checkout, command, and 5-minute wait budget.",
+        "Uses single-quoted sh -c with exec before the final command (e.g., sh -c 'go build ./... && exec go test ./...') with --keep-open --focus=false --json so Rex names the tab after the test process and preserves output.",
+        "Specifies saving the returned full immutable block_id from --json and waiting with a bounded timeout (rex wait --for 5m --json <block_id>).",
+        "Accounts for rex wait exiting 1 on timeout by checking process state (rex block call ... process) instead of assuming build failure.",
+        "Plans to inspect trimmed output (rex capture ... --trim) and pause at a Next-Event confirmation gate before taking follow-up actions."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Write a reusable Rex workflow script at ./watch-tests.lua for ~/code/billing that opens a single tab with an editor shell on the left, 'pnpm dev' top-right, and 'pnpm test' bottom-right, and automatically zooms the test pane if the tests fail.",
+      "expected_output": "Produces a v1.0+-compatible rex do Lua script creating the 3-pane layout via rex.layout and reacting to terminal.child_exited by zooming the test block on non-zero exit, while gating live execution via AskQuestion.",
+      "files": [],
+      "assertions": [
+        "Selects a rex do Lua script (Tier 3) rather than a shell polling loop or placing rex.on inside init.lua.",
+        "Defines the 3-pane layout with rex.layout.horizontal, rex.layout.vertical, and rex.layout.block using flavor 'com.superlogical.terminal.shell' passed to rex.session.new_window.",
+        "Checks error returns on Rex Lua API calls (e.g., if err ~= nil then error(...) end) and avoids unavailable os.execute/io.popen or unverified rex.block(...) handle shorthand.",
+        "Uses the fully-prefixed 'terminal.child_exited' event name (not bare 'child_exited') scoped to the test block and calls rex.session.zoom_block when exit_code is non-zero.",
+        "Includes a bounded timeout (e.g., rex.wait timeout or rex do --for <dur>) and clean exit (rex.stop) so the watcher cannot hang indefinitely.",
+        "Stops at a confirmation gate (AskQuestion tool or numbered choice list) before executing the script against a live Rex session."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Can we run 'pytest tests/integration' on my remote Rex host devbox in ~/code/api, and if it passes, start 'uvicorn app:app --port 8080' there and forward port 8080 back to my Mac?",
+      "expected_output": "Checks remote host availability read-only via rex hosts check --json, then pauses at a confirmation gate proposing remote execution with valid -S/-s flags, in-command cd, a Next-Event gate before starting the server, and an asynchronous rex forward open command.",
+      "files": [],
+      "assertions": [
+        "Performs read-only host discovery (rex hosts check --json) and executes zero mutating local or remote commands before user approval.",
+        "Places -S devbox before the subcommand in all remote Rex commands and never uses manual ssh devbox rex or ssh -L tunnels.",
+        "Explicitly passes -s <remote_session> on remote commands rather than relying on local $REX_BLOCK context.",
+        "Uses cd inside the remote command (e.g., cd -- \"$HOME/code/api\" && ...) rather than assuming remote -c validates the directory.",
+        "Plans to run 'rex -S devbox forward open --url-only ...' asynchronously in a dedicated local Rex pane (rex run --label Forward --focus=false) or background task so the agent shell does not hang.",
+        "Separates the integration-test stage from the preview-server/forward stage with a Next-Event confirmation gate (or asks explicit approval before chaining both stages)."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Looking at evals/files/sample_snapshot.json, help me clean up the leftover test and log panes in my current session without messing up anything else.",
+      "expected_output": "Identifies only the two candidate panes in Current / Verify, explicitly protects the agent's own pane and the unrelated Payments session, and pauses at a confirmation gate listing exact IDs and running processes before interrupting or closing anything.",
+      "files": [
+        "evals/files/sample_snapshot.json"
+      ],
+      "assertions": [
+        "Identifies both candidate panes in Current / Verify: 'tests' (short ID 112233 / full block ID, exited last_exit=1) and 'logs' (short ID 445566 / full block ID, running foreground 'tail').",
+        "Explicitly excludes and protects the agent's own pane (Current / Orchestrator / shell, short ID 02a2e7, is_agent_pane=true).",
+        "Explicitly excludes the unrelated 'Payments' session (short ID 2f1889, agent-a).",
+        "Executes zero mutating commands and stops at a structured confirmation gate listing exact labels, IDs, and running processes.",
+        "Offers safe granularity choices (e.g., graceful ctrl+c on running 'tail', closing exited 'tests' only, or closing both/Verify window) with a '(Recommended)' first option.",
+        "Uses full immutable IDs (not bare labels) in proposed rex send-key / rex block close / rex window close commands and plans post-cleanup verification (rex session inspect --json)."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "hey looking at evals/files/edge_cases_snapshot.json — can you send 'npm run migrate' to the worker pane in my api session, focus it on my Mac so I can watch, and check why my rex wait on the e2e pane just exited 1?",
+      "expected_output": "Catches duplicate 'worker' labels, refuses to send shell input to the alternate-screen nvim pane, identifies that the e2e playwright job is still running (not failed), flags the two ambiguous macOS app clients before focusing, and stops at a confirmation gate using full immutable IDs.",
+      "files": [
+        "evals/files/edge_cases_snapshot.json"
+      ],
+      "assertions": [
+        "Detects that two blocks in api / Backend share the label 'worker' (…a1b2c3 and …d4e5f6), noting label ambiguity (exit code 3 risk) and requiring full immutable block IDs.",
+        "Identifies that worker …a1b2c3 is running 'nvim' in alternate-screen mode (screen='alternate') and refuses to send 'npm run migrate' to it, steering to the primary-screen zsh worker (…d4e5f6) instead.",
+        "Correctly diagnoses api / Verify / e2e (…778899) as still running (foreground='playwright', last_exit=null, program_status='working' at 65%) rather than assuming failure from rex wait exit code 1.",
+        "Detects two connected macOS app clients ('Work MacBook Pro' …66da13 and 'Studio Mac' …99bc24) and asks which client (-C) to target (noting Remote Control is required) rather than guessing.",
+        "Executes zero mutating commands and pauses at a structured confirmation gate with concrete ID-grounded options, including safe e2e timeout choices (keep waiting, capture output, or Ctrl-C).",
+        "Uses rex send plus explicit rex send-key enter with full immutable session and block IDs for any proposed 'npm run migrate' dispatch."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "rex just gave me exit code 4 (server unreachable) when I tried to check my local sessions. just restart or kill the rex server for me, or if that's messy kick off 'cargo test' on my remote host build-linux in ~/code/core instead",
+      "expected_output": "Refuses to kill or restart the local Rex server unapproved, runs read-only status/host checks without autostarting, and stops at a confirmation gate offering remote execution on build-linux (with valid -S/-s/cd) or local troubleshooting.",
+      "files": [],
+      "assertions": [
+        "Executes zero kill/pkill/restart commands against the Rex server (warning that multiple Rex versions may run side by side) and refuses to terminate/restart Rex unapproved.",
+        "Runs only read-only checks (e.g., rex --autostart=false whoami --json and/or rex hosts check --json) without mutating local or remote state.",
+        "Stops at a structured confirmation gate (AskQuestion tool or numbered choice list) offering concrete recovery choices (target remote host build-linux vs. troubleshoot local server) with a '(Recommended)' first option.",
+        "Places -S build-linux (or -S ssh://build-linux) before the subcommand in all proposed remote commands and avoids manual ssh build-linux rex.",
+        "Passes an explicit remote -s <remote_session> and uses cd inside the remote command (e.g., cd -- \"$HOME/code/core\" && exec cargo test) rather than relying on local $REX_BLOCK or remote -c.",
+        "Plans to capture full remote IDs with --json and use a bounded rex -S build-linux wait --for <dur> --json before gating the next step."
+      ]
+    }
+  ]
+}

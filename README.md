@@ -8,6 +8,7 @@ A collection of reusable [Agent Skills](https://agentskills.io/) for AI coding a
 | :--- | :--- | :--- | :--- |
 | `diagram-crafting` | `1.0.0` | Create, convert, and validate diagrams across Mermaid, Obsidian `.canvas`, and Archify interactive HTML | [`skills/diagram-crafting/`](./skills/diagram-crafting/SKILL.md) |
 | `prompt-crafting` | `1.0.0` | Craft, critique, and tailor prompts using Antigravity, CRAFT, and harness-specific patterns | [`skills/prompt-crafting/`](./skills/prompt-crafting/SKILL.md) |
+| `rex-workflows` | `1.0.0` | Orchestrate multi-stage Rex workflows, blueprints, triage, and Lua automation with `AskQuestion` gates | [`skills/rex-workflows/`](./skills/rex-workflows/SKILL.md) |
 
 ## Installing Skills
 

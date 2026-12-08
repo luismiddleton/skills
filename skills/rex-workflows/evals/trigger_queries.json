@@ -1,0 +1,106 @@
+[
+  {
+    "query": "Set up a Feature Dev workflow in Rex for our `payments` repo with an editor/shell tab, a dev server + logs tab, and a test runner tab.",
+    "should_trigger": true
+  },
+  {
+    "query": "im working in ~/code/payments — can u spin up tabs for nvim, the local dev server + docker logs, and vitest so I can step through them?",
+    "should_trigger": true
+  },
+  {
+    "query": "pretty sure one of my background panes hung or is waiting on a prompt rn — can you check across my sessions and tell me what needs attention first?",
+    "should_trigger": true
+  },
+  {
+    "query": "Check all my active Rex sessions and tell me which panes are blocked or failed so I can decide what to handle next.",
+    "should_trigger": true
+  },
+  {
+    "query": "in ~/code/checkout, build the Go binary, run the e2e suite in another pane, and start the local preview server on :4000 — check in with me before moving to each step",
+    "should_trigger": true
+  },
+  {
+    "query": "Spin up two parallel agent panes in a Rex session for my `feat-a` and `feat-b` git worktrees and watch their status.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a `rex do` Lua script that builds a 3-pane layout atomically and zooms the test block if `terminal.child_exited` returns non-zero.",
+    "should_trigger": true
+  },
+  {
+    "query": "Help me set up an incident triage workspace in Rex with live log tailing, a diagnostic shell, and a diff tab.",
+    "should_trigger": true
+  },
+  {
+    "query": "kick off the slow integration tests over on our remote devbox host in Rex, wait til they finish, and forward port 5173 back to my laptop",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a bunch of stale tabs and exited test panes across my Rex sessions—help me audit and safely clean them up.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create an interactive `init.lua` Rex command-palette action using `rex.ui.pick` so I can launch my dev stages with one shortcut.",
+    "should_trigger": true
+  },
+  {
+    "query": "my deploy.sh script takes ~6 mins; can we make the Rex tab indicator flip between working, blocked, and done while it runs?",
+    "should_trigger": true
+  },
+  {
+    "query": "if my Mac reboots or the Rex server restarts tonight, will my claude code panes in ~/code/billing come back where they left off? check for me",
+    "should_trigger": true
+  },
+  {
+    "query": "Make the font size bigger and hide the sidebar in my Rex app on Mac.",
+    "should_trigger": false
+  },
+  {
+    "query": "I'm running inside a Rex terminal—refactor the checkout reducer in `src/store/checkout.ts` and fix the failing unit tests.",
+    "should_trigger": false
+  },
+  {
+    "query": "How do I install Rex on macOS and what's the default scrollback buffer limit?",
+    "should_trigger": false
+  },
+  {
+    "query": "grab the last 50 lines of output from my 'worker' pane in Rex so I can see the stack trace",
+    "should_trigger": false
+  },
+  {
+    "query": "Create a tmux session with three panes for nvim, webpack dev server, and pytest.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a GitHub Actions workflow in `.github/workflows/ci.yml` that runs lint, unit tests, and Docker builds on pull requests.",
+    "should_trigger": false
+  },
+  {
+    "query": "Spawn three parallel Antigravity subagents to audit `api/`, `web/`, and `docs/` and aggregate their findings.",
+    "should_trigger": false
+  },
+  {
+    "query": "what's the exact rex CLI command to dump my running sessions as JSON without autostarting the server?",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a bash script that watches `src/` with `fswatch` and re-runs `go test ./...` in my current terminal.",
+    "should_trigger": false
+  },
+  {
+    "query": "How do I write a Lua Neovim plugin that auto-formats TypeScript files on save?",
+    "should_trigger": false
+  },
+  {
+    "query": "Use `ssh -L 5432:localhost:5432 bastion` to open a tunnel to our staging Postgres database.",
+    "should_trigger": false
+  },
+  {
+    "query": "open a quick Rex tab running htop in ~/code/api",
+    "should_trigger": false
+  },
+  {
+    "query": "my zsh prompt looks weird inside Rex because of powerlevel10k glyphs — help me fix ~/.p10k.zsh",
+    "should_trigger": false
+  }
+]
