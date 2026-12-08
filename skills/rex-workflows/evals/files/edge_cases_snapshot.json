@@ -1,0 +1,174 @@
+{
+  "server": "local",
+  "rex_version": "1.0.1",
+  "api_revision": 31,
+  "endpoint": "unix:///Users/dev/Library/Application%20Support/rex/server.sock",
+  "current": {
+    "session_id": "session:01a24555-a100-7000-8000-00000010aa01",
+    "window_id": "window:01a24555-a101-7000-8000-00000020bb01",
+    "block_id": "block:01a24555-a110-7000-8000-00000002a2e7",
+    "env_rex_block": "block:01a24555-a110-7000-8000-00000002a2e7"
+  },
+  "app_clients": [
+    {
+      "client_id": "client:01a24841-f0dd-7e1d-9d8a-a6211166da13",
+      "short_id": "66da13",
+      "label": "Work MacBook Pro",
+      "platform": "macos",
+      "version": "1.0.0",
+      "connection_state": "connected",
+      "session_ids": [
+        "session:01a24555-a100-7000-8000-00000010aa01"
+      ]
+    },
+    {
+      "client_id": "client:01a24841-f0dd-7e1e-9d8a-a6211199bc24",
+      "short_id": "99bc24",
+      "label": "Studio Mac",
+      "platform": "macos",
+      "version": "1.0.0",
+      "connection_state": "connected",
+      "session_ids": [
+        "session:01a24555-a100-7000-8000-00000010aa01"
+      ]
+    }
+  ],
+  "attention": [],
+  "warnings": [],
+  "sessions": [
+    {
+      "session_id": "session:01a24555-a100-7000-8000-00000010aa01",
+      "short_id": "10aa01",
+      "label": "api",
+      "is_current": true,
+      "window_count": 3,
+      "block_count": 4,
+      "windows": [
+        {
+          "index": 1,
+          "window_id": "window:01a24555-a101-7000-8000-00000020bb01",
+          "short_id": "20bb01",
+          "label": "Orchestrator",
+          "active": true,
+          "focused_block_id": "block:01a24555-a110-7000-8000-00000002a2e7",
+          "zoomed_block_id": null,
+          "blocks": [
+            {
+              "block_id": "block:01a24555-a110-7000-8000-00000002a2e7",
+              "short_id": "02a2e7",
+              "label": "shell",
+              "creator_name": "com.superlogical.terminal",
+              "flavor": "com.superlogical.terminal.shell",
+              "layer_kind": "tiled",
+              "focused": true,
+              "zoomed": false,
+              "is_agent_pane": true,
+              "process": {
+                "foreground": "agy",
+                "cwd": "/Users/dev/code/api",
+                "last_exit": null
+              },
+              "program_status": [],
+              "screen": "primary",
+              "ports": []
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "window_id": "window:01a24555-a102-7000-8000-00000020bb02",
+          "short_id": "20bb02",
+          "label": "Backend",
+          "active": false,
+          "focused_block_id": "block:01a24555-a111-7000-8000-000000a1b2c3",
+          "zoomed_block_id": null,
+          "blocks": [
+            {
+              "block_id": "block:01a24555-a111-7000-8000-000000a1b2c3",
+              "short_id": "a1b2c3",
+              "label": "worker",
+              "creator_name": "com.superlogical.terminal",
+              "flavor": "com.superlogical.terminal.shell",
+              "layer_kind": "tiled",
+              "focused": true,
+              "zoomed": false,
+              "is_agent_pane": false,
+              "process": {
+                "foreground": "nvim",
+                "cwd": "/Users/dev/code/api",
+                "last_exit": null
+              },
+              "program_status": [],
+              "screen": "alternate",
+              "ports": []
+            },
+            {
+              "block_id": "block:01a24555-a112-7000-8000-000000d4e5f6",
+              "short_id": "d4e5f6",
+              "label": "worker",
+              "creator_name": "com.superlogical.terminal",
+              "flavor": "com.superlogical.terminal.shell",
+              "layer_kind": "tiled",
+              "focused": false,
+              "zoomed": false,
+              "is_agent_pane": false,
+              "process": {
+                "foreground": "zsh",
+                "cwd": "/Users/dev/code/api",
+                "last_exit": 0
+              },
+              "program_status": [],
+              "screen": "primary",
+              "ports": [
+                {
+                  "port": 8080,
+                  "address": "127.0.0.1",
+                  "protocol": "tcp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "window_id": "window:01a24555-a103-7000-8000-00000020bb03",
+          "short_id": "20bb03",
+          "label": "Verify",
+          "active": false,
+          "focused_block_id": "block:01a24555-a113-7000-8000-000000778899",
+          "zoomed_block_id": null,
+          "blocks": [
+            {
+              "block_id": "block:01a24555-a113-7000-8000-000000778899",
+              "short_id": "778899",
+              "label": "e2e",
+              "creator_name": "com.superlogical.terminal",
+              "flavor": "com.superlogical.terminal.shell",
+              "layer_kind": "tiled",
+              "focused": true,
+              "zoomed": false,
+              "is_agent_pane": false,
+              "process": {
+                "foreground": "playwright",
+                "cwd": "/Users/dev/code/api",
+                "last_exit": null
+              },
+              "program_status": [
+                {
+                  "id": "root",
+                  "state": "working",
+                  "kind": null,
+                  "app": "playwright",
+                  "progress": 65,
+                  "msg": "Running checkout specs (13/20)"
+                }
+              ],
+              "screen": "primary",
+              "ports": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
