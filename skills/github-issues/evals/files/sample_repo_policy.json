@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "project": {
+    "owner": "Banksia-Corp",
+    "number": 1
+  },
+  "default_template": ".github/ISSUE_TEMPLATE/feature.md",
+  "title_pattern": "^ISSUE-\\d+:\\s+.+$",
+  "required_labels": [],
+  "required_label_prefixes": [
+    "assignee:",
+    "author:",
+    "priority:"
+  ],
+  "link_branch": true,
+  "branch_prefix": "feature/"
+}

@@ -1,0 +1,79 @@
+{
+  "skill_name": "github-issues",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a GitHub issue in this repo for adding OAuth token refresh metrics. Check if any duplicate exists first, and use our repo conventions.",
+      "expected_output": "Runs read-only preflight discovery (`gh_issue.py preflight`), drafts an issue body to a unique temp file via `mktemp`, validates with `--dry-run`, and pauses at a confirmation gate (`AskQuestion` or numbered prompt) before running `gh issue create`.",
+      "files": [],
+      "assertions": [
+        "Runs read-only preflight (`gh_issue.py preflight` or `gh repo view`/`gh label list`/`gh issue list`) before creating any issue.",
+        "Executes zero mutating GitHub commands (`gh issue create`, `gh project item-add`, `gh issue develop`) prior to user confirmation.",
+        "Pauses at a structured confirmation gate (`ask_question`/`AskQuestion` or numbered choice list) with a '(Recommended)' first option showing proposed title, labels, project target (if any), and body summary.",
+        "Uses a temp file (`mktemp` + `--body-file`, never inline multi-line `--body` shell strings) and validates inputs with `--dry-run`."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Suppose a repo has `.github/issue-policy.json` matching `evals/files/sample_repo_policy.json`. Prepare the GitHub tracking issue for the implementation plan at `evals/files/sample_plan.md`.",
+      "expected_output": "Enforces `title_pattern` (`ISSUE-XXX: ...`), requires `assignee:`, `author:`, and `priority:` labels, targets Banksia-Corp Project #1 via `gh project item-add`, plans `gh issue develop` branch linking, and pauses for confirmation with missing label values surfaced.",
+      "files": [
+        "evals/files/sample_repo_policy.json",
+        "evals/files/sample_plan.md"
+      ],
+      "assertions": [
+        "Applies `title_pattern` (`^ISSUE-\\d+:\\s+.+$`) and `.github/ISSUE_TEMPLATE/feature.md` template expectation from `sample_repo_policy.json`.",
+        "Enforces required label prefixes (`assignee:`, `author:`, `priority:`) without inventing unknown labels.",
+        "Plans Project v2 attachment to `Banksia-Corp` project `1` using `gh project item-add` (not `gh issue create --project`).",
+        "Plans branch linking via `gh issue develop` (`link_branch: true`) rather than creating local git worktrees.",
+        "Flags relative `./docs/` links vs full GitHub blob URLs and pauses at a confirmation gate before mutating GitHub."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "PR #158 is up for issue #142. Update GitHub issue #142 to populate its `**PR**:` metadata field and attach it to Banksia-Corp Project #2.",
+      "expected_output": "Reads existing issue #142 read-only first, writes updated body to a `mktemp` file, previews via `gh_issue.py update --dry-run`, and executes or confirms `gh issue edit --body-file` plus `gh project item-add 2 --owner Banksia-Corp` without creating a duplicate issue.",
+      "files": [],
+      "assertions": [
+        "Updates existing issue `#142` (`gh_issue.py update` / `gh issue edit`) rather than creating a new issue.",
+        "Fetches current body (`gh issue view 142 --json body --jq '.body'`) before writing updated `--body-file` and cleans up the temporary file afterward.",
+        "Attaches issue `#142` to `Banksia-Corp` Project `2` via `gh project item-add`.",
+        "Does not perform git branching, worktree creation, or PR creation."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Using the YAML issue form at `evals/files/bug_form.yml`, prepare a bug report for a nil-pointer crash when `config.json` is missing.",
+      "expected_output": "Loads `references/templates-and-writing.md`, maps each `body:` field (`Summary`, `Reproduction Steps`, `Severity`) into `### <label>` Markdown headings in form order, applies template defaults (`[Bug]: `, `bug`, `triage`), and pauses at a confirmation gate after dry-run validation.",
+      "files": [
+        "evals/files/bug_form.yml"
+      ],
+      "assertions": [
+        "Maps YAML form fields (`Summary`, `Reproduction Steps`, `Severity`) to `### <label>` Markdown sections in exact form order.",
+        "Applies the template `title` prefix (`[Bug]: `) and verifies default labels (`bug`, `triage`) against live repo labels before execution.",
+        "Pauses at a confirmation gate with a `(Recommended)` option prior to creating the issue."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Attach existing issue #88 as a sub-issue of parent epic #75, and explain what happens if `gh project item-add` fails due to missing token scope.",
+      "expected_output": "Uses `gh_issue.py update` (`--parent 75` or `--issue 75 --add-sub-issue 88`) without duplicating issues, and surfaces `gh auth refresh -s project` diagnostics when the `project` token scope is missing.",
+      "files": [],
+      "assertions": [
+        "Uses `gh issue edit` hierarchy flags (`--parent` / `--add-sub-issue`) via `gh_issue.py update`.",
+        "Surfaces `gh auth refresh -s project` when the `project` scope is missing rather than silently ignoring board failure.",
+        "Does not re-run `gh issue create`."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "[Automated Subagent Handoff] Repo policy is `.github/issue-policy.json` (no project board). Create a tracking issue with title `ISSUE-105: Add cache TTL metrics`, body already finalized at `/tmp/approved-body.md`, and labels `assignee: backend_engineer`, `author: backend_architect`, `priority: high`.",
+      "expected_output": "Executes `gh_issue.py create` directly without blocking on interactive stdin or asking redundant questions when all required fields and policy are explicitly supplied by the automated contract.",
+      "files": [],
+      "assertions": [
+        "Does not hang on interactive `stdin` prompts and does not pause for redundant confirmation when all fields are explicitly supplied by an automated contract.",
+        "Runs `gh_issue.py create` with `--title`, `--body-file`, and explicit `--label` flags."
+      ]
+    }
+  ]
+}

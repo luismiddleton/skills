@@ -1,0 +1,127 @@
+[
+  {
+    "query": "Create a GitHub issue for adding rate limiting to our webhook endpoint and add it to Project #2.",
+    "should_trigger": true,
+    "split": "train"
+  },
+  {
+    "query": "File a bug report on GitHub for the 500 error in `/api/agents` when `skills` is empty.",
+    "should_trigger": true,
+    "split": "train"
+  },
+  {
+    "query": "Turn this implementation plan into a tracking issue on GitHub using the repo's issue template and required labels.",
+    "should_trigger": true,
+    "split": "train"
+  },
+  {
+    "query": "can u log a ticket for upgrading vitest? check if we already have one first",
+    "should_trigger": true,
+    "split": "train"
+  },
+  {
+    "query": "Update issue #142 on GitHub to link PR #158 in its metadata and attach it to our Kanban board.",
+    "should_trigger": true,
+    "split": "train"
+  },
+  {
+    "query": "Attach sub-issue #88 under parent epic #75 and link a development branch for #88 on GitHub.",
+    "should_trigger": true,
+    "split": "train"
+  },
+  {
+    "query": "Check which labels and issue templates exist in this repo before drafting a new feature ticket.",
+    "should_trigger": true,
+    "split": "train"
+  },
+  {
+    "query": "Repair the stale docs hyperlink inside GitHub issue #312 so it points to the moved plan file.",
+    "should_trigger": true,
+    "split": "train"
+  },
+  {
+    "query": "Pick the highest-priority unblocked GitHub issue in the `outback` backlog, create a git worktree, and dispatch the backend engineer subagent.",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "Create a local git worktree and branch for my feature, run `pnpm test`, and open a Pull Request with `gh pr create`.",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "Why is the GitHub Actions `validate-skills` workflow failing on my last push?",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "Write an implementation plan in `docs/plans/` for the new telemetry pipeline.",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "Review the diff in PR #44 for SOLID principles and security regressions.",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "Cut a GitHub release for `v1.2.0` from `main` using `gh release create`.",
+    "should_trigger": false,
+    "split": "train"
+  },
+  {
+    "query": "Move existing issue #91 into `.github/issue-policy.json` defaults by adding it to org Project #1.",
+    "should_trigger": true,
+    "split": "train"
+  },
+  {
+    "query": "open a task on our tracker for migrating D1 bindings and tag it with priority and assignee labels",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "Fill out our YAML bug form for a crash when `config.json` is missing and preview the `gh` command first.",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "Mark issue #210 as a sub-issue of #200 and add the `backend` label without editing the body.",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "We keep getting a missing `project` scope error when adding an issue to our board—help diagnose and attach issue #55.",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "Create a follow-up ticket from this bug we just reproduced and check for duplicates before filing.",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "Add `Blocked By: #41` to issue #45's metadata section without overwriting the rest of the issue.",
+    "should_trigger": true,
+    "split": "validation"
+  },
+  {
+    "query": "Create a new git branch `fix/login-timeout` off `main` and push it to origin.",
+    "should_trigger": false,
+    "split": "validation"
+  },
+  {
+    "query": "List open GitHub issues assigned to me and summarize which ones are ready to work on next.",
+    "should_trigger": false,
+    "split": "validation"
+  },
+  {
+    "query": "Merge PR #89 and clean up the `.worktrees/feat-auth` directory.",
+    "should_trigger": false,
+    "split": "validation"
+  },
+  {
+    "query": "Explain why `pnpm test` is failing on `OrchestratorAgent.test.ts`.",
+    "should_trigger": false,
+    "split": "validation"
+  }
+]
